@@ -1,5 +1,5 @@
 # Methacrylate Monolith Simulator
-(Latest release: v.donut1.1.0-beta. See Releases section) 
+(Latest release: v.donut1.2.0-beta. See Releases section) 
 
 Desktop app for quickly exploring methacrylate monolith design, pressure behavior, pore structure, and synthesis recipe guidance.
 
@@ -7,7 +7,7 @@ This guide assumes the app is already installed on Windows (packaged EXE, consol
 
 ## Quick Start (2-3 minutes)
 
-1. Launch **Methacrylate Monolith Simulator** from the Start menu or desktop shortcut.
+1. Launch **Methacrylate Monolith Simulator** from the Start menu or desktop shortcut. A short loading screen appears while the app starts.
 2. Go to `Build -> Methacrylate monolith...`.
 3. Enter geometry + pore settings, then create the monolith.
 4. Run `Analysis -> Bimodal distributions` (recommended before porous/X-ray views).
@@ -56,6 +56,7 @@ Tip: Most calculations need an active monolith first. Flow/porous features also 
   - Toggle bottom bar, coordinate axes, flow panels, fullscreen, and custom cursor
   - `Reset view` options (`Reset rotation`, `Reset zoom`, `Recenter framing`) + `Reset all`
   - Toggle `Show/Hide 3D porous view` and `Show/Hide X-ray porous view`
+  - Toggle `Use GPU channel view` / `Use Matplotlib channel view` for the embedded 3D view (GPU is the default)
 - **Tools**
   - `Pores from SEM images (PyVista)...`
   - `SEM pores + microscopic flow (PyVista)...`
@@ -71,7 +72,7 @@ Tip: Most calculations need an active monolith first. Flow/porous features also 
 - **Navigation icon**
   - Orbit/inspect mode for the 3D view (rotation).
 - **Manipulation icon**
-  - Drag/move mode for monolith interaction.
+  - Hand-tool pan: drag the monolith in the screen plane without changing its orientation.
 - **Graphs icon**
   - Opens the mechanical property graph tool (CSV/Excel import plotting workflow, requires dataset).
   - After opening a graph, use `File -> Export -> Mechanical property graph...` for image/data export.
@@ -80,7 +81,8 @@ Tip: Most calculations need an active monolith first. Flow/porous features also 
 
 - Located below the main 3D view.
 - Can be shown/hidden from `View -> Show/Hide bottom bar`.
-- Used for quick context and selection support (including monolith selection/status area).
+- Used for quick context and selection support (active monolith label, selector, and **Clear log**).
+- **Clear log** on the bar (and `Edit -> Clear log...`) removes all results-log text except the ready line; monoliths stay.
 - Works together with the coordinate-axes area for orientation feedback.
 
 ### 4) Coordinate Axes Area
@@ -98,6 +100,10 @@ Tip: Most calculations need an active monolith first. Flow/porous features also 
   - `2D axial flow`
   - `3D radial flow`
 - Show/hide flow panels from `View -> Show/Hide flow panels`.
+  - Hide remembers which flow type was open (2D radial, 2D axial, or 3D radial). Show restores that same view.
+  - If you used **×** to hide only the side form, Show brings that form back while the flow view is still open.
+- Use **×** at the top-right of a flow panel to hide the side form only. The flow channel (or 3D flow monolith) stays on screen and uses the extra width.
+- `Close Panel` at the bottom of the form leaves flow entirely and returns to the ordinary 3D monolith view.
 - Flow panels are interactive and update their own flow visuals/settings.
 - `3D radial flow` is rendered on the solid monolith surface (if X-ray view is on, switch it off first).
 
@@ -166,6 +172,8 @@ Note: flexible mode is a theory-informed screening aid, not a lab guarantee.
 
 - **No active monolith**: create one first in `Build -> Methacrylate monolith...`.
 - **Flow/porous features are disabled**: ensure a monolith is active and porosity is greater than 0.
+- **Flow side form is gone but the flow view is still there**: `View -> Show flow panels` (or the same `Analysis` flow item) restores the form. Use `Close Panel` only when you want to leave the flow view.
+- **Embedded 3D view is black or fails to start**: `View -> Use Matplotlib channel view`. GPU is on by default. To force Matplotlib at launch, set environment variable `MONOLITH_GPU_VIEW=0`.
 - **X-ray or 3D porous view not updating**: run `Analysis -> Bimodal distributions` first (required).
 - **SEM microscopic flow looks empty**: porosity must be > 0; use a clear dark-pore SEM TIF via `Tools -> SEM pores + microscopic flow (PyVista)...`. Zoom in to see detail threads; overview and detail do not stack.
 - **Inlet/Outlet guides in the way**: uncheck **Show Inlet/Outlet** (lower right) or press **O**.
